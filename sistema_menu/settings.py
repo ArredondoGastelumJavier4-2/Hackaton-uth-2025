@@ -6,7 +6,6 @@ from pathlib import Path
 import os
 from django.contrib.messages import constants as messages
 
-
 # ============================================
 # BASE DIR
 # ============================================
@@ -18,11 +17,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # ============================================
 SECRET_KEY = 'django-insecure-i+s(n(emm0i^h^r9x4a=a5bcmqh^0&40^xe&#fj)248mofpab6'
 DEBUG = True
-ALLOWED_HOSTS = []  #172.16.100.216', 'localhost'
+ALLOWED_HOSTS = ['HackatonUTH2025.pythonanywhere.com']  #172.16.100.216', 'localhost'
 
 
 # ============================================
-# APPS INSTALADAS   
+# APPS INSTALADAS
 # ============================================
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -105,19 +104,18 @@ WSGI_APPLICATION = 'sistema_menu.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'menu_db',
-        'USER': 'root',
-        'PASSWORD': '123456',
-        'HOST': '127.0.0.1',
-        'PORT': '3308',
-        'OPTIONS': {
-            'charset': 'utf8mb4',
-            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'; SET innodb_strict_mode=1;",
-        },
-        'TEST': {
-            'CHARSET': 'utf8mb4',
-            'COLLATION': 'utf8mb4_general_ci',
-        },
+        'NAME': 'HackatonUTH2025$menu_db',
+        'USER': 'HackatonUTH2025',
+        'PASSWORD': 'Root123#',
+        'HOST': 'HackatonUTH2025.mysql.pythonanywhere-services.com',
+        # 'OPTIONS': {
+        #     'charset': 'utf8mb4',
+        #     'init_command': "SET sql_mode='STRICT_TRANS_TABLES'; SET innodb_strict_mode=1;",
+        # },
+        # 'TEST': {
+        #     'CHARSET': 'utf8mb4',
+        #     'COLLATION': 'utf8mb4_general_ci',
+        # },
     }
 }
 

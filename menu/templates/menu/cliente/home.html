@@ -50,14 +50,14 @@ document.addEventListener("DOMContentLoaded", () => {
 <div class="min-h-screen bg-feastar-cream font-montserrat text-gray-800">
 
     <header class="max-w-7xl mx-auto px-4 pt-12 pb-8 text-center relative">
-        
+
             <h1 class="relative text-4xl md:text-6xl font-black text-center text-feastar-dark leading-tight mb-8 tracking-tight drop-shadow-lg">
             <span class="block text-feastar-dark">Sabores auténticos</span>
             <span class="relative font-playfair italic text-feastar-orange drop-shadow-[0_3px_3px_rgba(0,0,0,0.3)]">
                 tradición que se disfruta
             </span>
 
-        
+
 
             <!-- Brillos decorativos -->
             <span class="absolute -top-4 left-1/2 -translate-x-1/2 w-40 h-40 bg-feastar-gold/20 blur-3xl rounded-full"></span>
@@ -73,16 +73,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         {% for item in data_categorias %}
             <div class="mb-16">
-                
+
                 <h3 class="text-xl font-bold text-feastar-orange mb-6 uppercase border-b-2 border-feastar-orange inline-block pb-1">
                     {{ item.categoria.nombre }}
                 </h3>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                    
+
                     {% for prod in item.productos %}
                         <div class="group cursor-pointer flex flex-col h-full shadow-sm hover:shadow-lg transition-all duration-300 bg-white rounded-sm overflow-hidden relative">
-                            
+
                             <div class="bg-feastar-orange text-white text-center py-2 px-3">
                                 <h5 class="font-bold uppercase text-xs tracking-wider truncate">
                                     {{ prod.nombre }}
@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                             <div class="relative overflow-hidden h-36 w-full">
                                 {% if prod.imagen %}
-                                    <img src="{{ prod.imagen.url }}" 
+                                    <img src="{{ prod.imagen.url }}"
                                          class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500"
                                          alt="{{ prod.nombre }}">
                                 {% else %}
@@ -104,12 +104,12 @@ document.addEventListener("DOMContentLoaded", () => {
                                     ${{ prod.precio }}
                                 </div>
                             </div>
-                            
+
                             <a href="{% url 'producto_detalle' prod.id %}" class="absolute inset-0 z-10"></a>
                         </div>
                     {% endfor %}
 
-                </div> 
+                </div>
             </div>
         {% endfor %}
 

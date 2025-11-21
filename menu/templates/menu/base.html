@@ -48,9 +48,9 @@
         <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between text-white">
 
             <!-- LOGO -->
-            <a href="/" class="flex items-center gap-3 font-semibold text-xl">
-                <img src="{% static 'images/logo.png' %}" class="h-10" alt="Logo">
-                JAKAT Menu
+            <a href="/" class="flex items-center gap-1 font-semibold text-xl">
+                <img src="{% static 'images/logo.png' %}" class="h-16" alt="Logo">
+                JACKAT MENU
             </a>
 
             <!-- DESKTOP -->
@@ -141,6 +141,15 @@
                     <a href="/registro/" class="hover:text-gray-200 text-sm">Registro</a>
                     {% endif %}
             </div>
+
+            <a href="{% url 'carrito' %}" class="relative text-xl hover:text-gray-200 md:hidden">
+                <i class="fa-solid fa-cart-shopping"></i>
+                {% if carrito_items_count > 0 %}
+                <span class="absolute -top-1 -right-3 bg-red-600 text-white text-xs px-2 py-0.5 rounded-full">
+                    {{ carrito_items_count }}
+                </span>
+                {% endif %}
+            </a>
 
             <!-- BOTÓN MOBILE -->
             <button data-menu-btn class="lg:hidden text-white text-3xl">
