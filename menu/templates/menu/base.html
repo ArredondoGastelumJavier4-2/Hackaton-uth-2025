@@ -142,6 +142,7 @@
                     {% endif %}
             </div>
 
+            {% if user.is_authenticated %}
             <a href="{% url 'carrito' %}" class="relative text-xl hover:text-gray-200 md:hidden">
                 <i class="fa-solid fa-cart-shopping"></i>
                 {% if carrito_items_count > 0 %}
@@ -150,6 +151,7 @@
                 </span>
                 {% endif %}
             </a>
+            {% endif %}
 
             <!-- BOTÓN MOBILE -->
             <button data-menu-btn class="lg:hidden text-white text-3xl">
